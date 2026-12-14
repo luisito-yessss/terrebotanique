@@ -38,12 +38,12 @@ DEPLOY FROM GITHUB — NO PC INSTALLS
    repository root (not inside another folder).
 2. In Cloudflare, open Workers & Pages > Create application > Workers >
    Connect to Git. Connect GitHub and select luisito-yessss/terrebotanique.
-3. Select branch main. Set the project/root directory to the repository root
-   (leave the root-directory field empty if Cloudflare treats empty as root).
-4. Build command: npm install
+3. Select branch main and set the root directory to / (the repository root).
+   The Worker name must be exactly terre-botanique, matching wrangler.jsonc.
+4. Build command: npm install && npm run check
    Deploy command: npx wrangler deploy
-5. Save and deploy. Cloudflare runs the install and deployment on its own
-   build servers; nothing is installed on your computer.
+5. Save and deploy. Cloudflare runs the install, syntax checks and deployment
+   on its own build servers; nothing is installed on your computer.
 6. In the Worker overview, copy its workers.dev URL. Open:
       https://YOUR-WORKER-URL/api/health
    It should return JSON with "ok": true and "database": "connected".
