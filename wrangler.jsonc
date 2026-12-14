@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "terre-botanique",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "terre-botanique-db",
+      "database_id": "b672bf3a-aa83-4158-9d27-9d1523df86f4"
+    }
+  ],
+  "vars": {
+    "SHIPPING_COUNTRIES": "ES"
+  }
+}
