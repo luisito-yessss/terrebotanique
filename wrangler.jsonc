@@ -6,13 +6,19 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/media/*"]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "terre-botanique-db",
       "database_id": "b672bf3a-aa83-4158-9d27-9d1523df86f4"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "terre-botanique-media"
     }
   ],
   "vars": {
