@@ -42,6 +42,7 @@
           result = await api(publicOnly ? "/api/products" : "/api/admin/products");
           if (result.error) return result;
           let data = result.data.products || [];
+          for (const [key,value] of this.filters) data = data.filter(item => item[key] === value);
           if (this.orderBy) data = data.slice().sort((a,b) => {
             const av = a[this.orderBy], bv = b[this.orderBy];
             const cmp = av == null ? (bv == null ? 0 : -1) : bv == null ? 1 : av < bv ? -1 : av > bv ? 1 : 0;
