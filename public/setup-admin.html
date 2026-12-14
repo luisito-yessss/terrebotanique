@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terre Botanique · Atelier owner setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2eee8;color:#30251f;font:15px/1.5 Arial,sans-serif;padding:24px}.card{width:min(100%,520px);background:#fffdfa;padding:32px;border:1px solid #e6ddd1;box-shadow:0 20px 70px #30251f12}h1{font:42px Georgia,serif;margin:5px 0 8px}p{color:#71645b}.eyebrow{letter-spacing:.18em;font-size:10px;color:#92744f}label{display:block;font-size:12px;margin:17px 0 6px}input{width:100%;padding:13px;border:1px solid #d8cec2;background:#fffdfa;font:inherit}button{margin-top:22px;width:100%;padding:14px;background:#30251f;color:white;border:0;cursor:pointer;letter-spacing:.08em}button:disabled{opacity:.5}.note{font-size:12px}.status{margin-top:18px;padding:12px;background:#f4f0e9;white-space:pre-wrap;display:none}.warn{border-left:3px solid #a47742;padding-left:12px}
+</style>
+</head>
+<body><main class="card">
+<div class="eyebrow">TERRE BOTANIQUE · PRIVATE SETUP</div>
+<h1>Create the Atelier account</h1>
+<p>This one-time page is for the adult business owner only. It creates the first administrator for the shop.</p>
+<p class="warn note">Do this only after the Worker has deployed and the adult owner has added both <code>ADMIN_SETUP_KEY</code> and <code>ADMIN_PASSWORD_PEPPER</code> as Cloudflare Worker secrets. Never share these values in a message or put them in GitHub.</p>
+<form id="setup">
+<label for="key">One-time setup key</label><input id="key" type="password" autocomplete="off" required>
+<label for="username">Atelier username</label><input id="username" minlength="3" maxlength="40" autocomplete="username" required>
+<label for="email">Owner email</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Unique owner password (at least 16 characters)</label><input id="password" type="password" minlength="16" autocomplete="new-password" required>
+<button id="submit" type="submit">CREATE OWNER ACCOUNT</button>
+</form>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<p class="note">After success, immediately remove the <code>ADMIN_SETUP_KEY</code> secret in Cloudflare. Keep <code>ADMIN_PASSWORD_PEPPER</code> private and unchanged.</p>
+</main>
+<script>
+document.getElementById("setup").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=document.getElementById("submit"),status=document.getElementById("status");
+ button.disabled=true;status.style.display="block";status.textContent="Creating the owner account…";
+ try{
+  const response=await fetch("/api/setup/admin",{method:"POST",headers:{"content-type":"application/json","x-setup-key":document.getElementById("key").value},body:JSON.stringify({username:document.getElementById("username").value.trim(),email:document.getElementById("email").value.trim(),password:document.getElementById("password").value})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Setup failed ("+response.status+").");
+  document.getElementById("setup").reset();
+  status.textContent="Owner account created for "+data.username+". Now remove ADMIN_SETUP_KEY in Cloudflare Worker settings, then open the shop and sign in to Atelier.";
+ }catch(error){status.textContent=error.message||"Setup failed.";}
+ finally{button.disabled=false;}
+});
+</script>
+</body></html>
